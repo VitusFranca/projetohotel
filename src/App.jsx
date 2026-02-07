@@ -1,7 +1,9 @@
-import { useState } from 'react'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
 
-import Quartos from './components/Quartos'
+import Quartos from './components/Quartos';
+import Formulario from './components/Formulario';
+
 
 function App() {
   const [quartos, setQuartos] = useState([
@@ -35,7 +37,7 @@ function App() {
    <div>
     <h1>Hotel</h1>
     <Quartos paraQuartos={quartos}/>
-   
+    <Formulario/>
    </div>
   )
 }
