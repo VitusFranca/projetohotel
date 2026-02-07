@@ -1,0 +1,27 @@
+.conteiner {
+  display: flex;
+}
+.quartos {
+  box-sizing: border-box;
+  outline: solid;
+  width: 300px;
+  height: 400px;
+  margin: 10px;
+}
+h1 {
+  text-align: center;
+}
+h3 {
+  text-align: center;
+}
+ul {
+  margin: 0;
+  padding: 0;
+}
+.list-itens {
+  display: flex;
+  flex-wrap: wrap;
+}
+li {
+  list-style-type: none;
+}
