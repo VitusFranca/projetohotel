@@ -8,10 +8,10 @@ const index = ( {paraQuartos} ) => {
                 <h3>Quarto: {quarto.numero}</h3>
                 <p>Tipo: {quarto.tipo}</p>
                 <p>Andar: {quarto.andar}</p>
-                <p>diaria: R${quarto.precoPorNoite}</p>
-                <p>Itens:</p>
+                <p>diaria: R${quarto.diaria}</p>
+                <p>Items:</p>
                 <ul className='list-itens'>
-                    {quarto.itens.map((item, index) => (
+                    {quarto.items.map((item, index) => (
                         <li key={index}>{item}|</li>
                     ))}
                 </ul>

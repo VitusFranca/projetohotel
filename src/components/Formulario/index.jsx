@@ -1,8 +1,8 @@
-import {React, useState} from 'react';
+import { useState } from 'react';
 
 
 
-const index = () => {
+const index = ({paraAddQuarto}) => {
 
   const [numero, setNumero] = useState("");
   const [tipo, setTipo] = useState("");
@@ -15,15 +15,37 @@ const index = () => {
   setItems([...items, item])
   }
 
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const novoQuarto = {
+      numero,
+      tipo,
+      andar,
+      ocupado: false,
+      diaria,
+      items
+    };
+
+    paraAddQuarto(novoQuarto);
+
+    setNumero("");
+    setTipo("");
+    setAndar("");
+    setDiaria("");
+    setItem("");
+    setItems([]);
+  }
   
 
 
 
   return (
     <div>
-        <form>
+        <form onSubmit={handleSubmit}>
             <input type='number' placeholder='Numero do quarto' onChange={(e) => setNumero(e.target.value)}></input>
-            <select onChange={(e) => setTipo(e.target.value)}>
+            <select  onChange={(e) => setTipo(e.target.value)}>
+                <option value="">Tipo do quarto</option>
                 <option value="Solteiro">Solteiro</option>
                 <option value="Casal">Casal</option>
                 <option value="Suíte">Suíte</option>

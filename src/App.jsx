@@ -12,32 +12,36 @@ function App() {
       tipo: "Solteiro",
       andar: 1,
       ocupado: false,
-      precoPorNoite: 120,
-      itens: ["Cama", "Ventilador", "TV"]
+      diaria: 120,
+      items: ["Cama", "Ventilador", "TV"]
     },
     {
       numero: 204,
       tipo: "Casal",
       andar: 2,
       ocupado: true,
-      precoPorNoite: 180,
-      itens: ["Cama", "TV", "Ar-condicionado", "Wi-Fi"]
+      diaria: 180,
+      items: ["Cama", "TV", "Ar-condicionado", "Wi-Fi"]
     },
     {
       numero: 307,
       tipo: "Suíte",
       andar: 3,
       ocupado: false,
-      precoPorNoite: 260,
-      itens: ["Cama King", "TV", "Ar-condicionado", "Wi-Fi", "Banheira"]
+      diaria: 260,
+      items: ["Cama King", "TV", "Ar-condicionado", "Wi-Fi", "Banheira"]
     }
   ])
+
+  function addQuartos(novoQuarto) {
+    setQuartos([...quartos, novoQuarto])
+  }
 
   return (
    <div>
     <h1>Hotel</h1>
     <Quartos paraQuartos={quartos}/>
-    <Formulario/>
+    <Formulario paraAddQuarto={addQuartos}/>
    </div>
   )
 }
