@@ -25,3 +25,27 @@ ul {
 li {
   list-style-type: none;
 }
+.hospede {
+  font-size: 10px;
+  margin: 0;
+  padding: 0;
+}
+.cliente {
+  display: flex;
+}
+.cliente p {
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  background-color: blanchedalmond;
+  display: flex;
+  gap: 10px 30px;
+  flex-direction: column;
+  width: 500px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  
+}

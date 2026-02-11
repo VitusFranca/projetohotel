@@ -1,6 +1,10 @@
-import React from 'react'
+import { useState } from 'react'
 
-const index = ( {paraQuartos, paraExcluirQuarto} ) => {
+
+
+const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal} ) => {
+
+
   return (
     <div className='conteiner'>
         {paraQuartos.map((quarto) => (
@@ -17,6 +21,7 @@ const index = ( {paraQuartos, paraExcluirQuarto} ) => {
                 </ul>
                 <p>{quarto.ocupado ? "Ocupado" : "Vago"}</p>
                 <button onClick={ () => paraExcluirQuarto(quarto.numero)}>excluir quarto</button>
+                <button onClick={() => paraFormModal(true)}>Adicionar hospede</button>
             </div>
         ))}
     </div>

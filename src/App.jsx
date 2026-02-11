@@ -3,9 +3,12 @@ import './App.css';
 
 import Quartos from './components/Quartos';
 import Formulario from './components/Formulario';
+import Hospede from './components/Hospede';
+
 
 
 function App() {
+  const [formAberto, setFormAberto] = useState(false);
   const [quartos, setQuartos] = useState([
     {
       numero: 101,
@@ -49,8 +52,10 @@ function App() {
     <Quartos 
       paraQuartos={quartos}
       paraExcluirQuarto={excluirQuarto}
+      paraFormModal={setFormAberto}
     />
     <Formulario paraAddQuarto={addQuartos}/>
+    {formAberto ? <Hospede paraFormModal={setFormAberto}/> : ''}
    </div>
   )
 }
