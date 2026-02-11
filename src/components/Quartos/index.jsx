@@ -1,6 +1,6 @@
 import React from 'react'
 
-const index = ( {paraQuartos} ) => {
+const index = ( {paraQuartos, paraExcluirQuarto} ) => {
   return (
     <div className='conteiner'>
         {paraQuartos.map((quarto) => (
@@ -16,6 +16,7 @@ const index = ( {paraQuartos} ) => {
                     ))}
                 </ul>
                 <p>{quarto.ocupado ? "Ocupado" : "Vago"}</p>
+                <button onClick={ () => paraExcluirQuarto(quarto.numero)}>excluir quarto</button>
             </div>
         ))}
     </div>

@@ -37,10 +37,19 @@ function App() {
     setQuartos([...quartos, novoQuarto])
   }
 
+  function excluirQuarto(numeroQuarto) {
+    console.log(numeroQuarto)
+    setQuartos(quartos.filter(quarto => numeroQuarto !== quarto.numero))
+
+  }
+
   return (
    <div>
     <h1>Hotel</h1>
-    <Quartos paraQuartos={quartos}/>
+    <Quartos 
+      paraQuartos={quartos}
+      paraExcluirQuarto={excluirQuarto}
+    />
     <Formulario paraAddQuarto={addQuartos}/>
    </div>
   )
