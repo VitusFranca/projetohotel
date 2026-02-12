@@ -17,7 +17,7 @@ const index = ({ paraFormModal }) => {
 
   return (
     <div className='sidebar'>
-        <button onClick={() => paraFormModal(false)}>X</button>
+        <button className="close" onClick={() => paraFormModal(false)}>X</button>
         <p>Nome completo:</p>
         <input type="text" placeholder='nome do hospede'/>
         <p>CPF:</p>

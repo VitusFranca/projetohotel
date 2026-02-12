@@ -1,3 +1,10 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: blanchedalmond;
+}
+
 .conteiner {
   display: flex;
   
@@ -38,15 +45,19 @@ li {
   margin: 0;
   padding: 0;
 }
-
+.close {
+  width: 30px;
+  border-radius: 50%;
+}
 .sidebar {
-  background-color: blanchedalmond;
+  background-color: burlywood;
   display: flex;
   gap: 10px 30px;
   flex-direction: column;
   width: 500px;
+  height: 100vh;
   position: absolute;
   top: 0;
   right: 0;
-  
+  padding: 30px;
 }

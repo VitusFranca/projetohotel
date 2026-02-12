@@ -55,7 +55,7 @@ function App() {
       paraFormModal={setFormAberto}
     />
     <Formulario paraAddQuarto={addQuartos}/>
-    {formAberto ? <Hospede paraFormModal={setFormAberto}/> : ''}
+    {formAberto ? <Hospede paraFormModal={setFormAberto}/> : null}
    </div>
   )
 }
