@@ -3,12 +3,14 @@ import './App.css';
 
 import Quartos from './components/Quartos';
 import Formulario from './components/Formulario';
-import Hospede from './components/Hospede';
+import FormHospede from './components/FormHospede';
 
 
 
 function App() {
+  const [numeroQuarto, setNumeroQuarto] = useState(null);
   const [formAberto, setFormAberto] = useState(false);
+  const [hospedeTemp, setHospedeTemp] = useState([]);
   const [quartos, setQuartos] = useState([
     {
       numero: 101,
@@ -16,7 +18,8 @@ function App() {
       andar: 1,
       ocupado: false,
       diaria: 120,
-      items: ["Cama", "Ventilador", "TV"]
+      items: ["Cama", "Ventilador", "TV"],
+      hospede: []
     },
     {
       numero: 204,
@@ -24,7 +27,8 @@ function App() {
       andar: 2,
       ocupado: true,
       diaria: 180,
-      items: ["Cama", "TV", "Ar-condicionado", "Wi-Fi"]
+      items: ["Cama", "TV", "Ar-condicionado", "Wi-Fi"],
+      hospede: []
     },
     {
       numero: 307,
@@ -32,7 +36,8 @@ function App() {
       andar: 3,
       ocupado: false,
       diaria: 260,
-      items: ["Cama King", "TV", "Ar-condicionado", "Wi-Fi", "Banheira"]
+      items: ["Cama King", "TV", "Ar-condicionado", "Wi-Fi", "Banheira"],
+      hospede: []
     }
   ])
 
@@ -45,6 +50,26 @@ function App() {
     setQuartos(quartos.filter(quarto => numeroQuarto !== quarto.numero))
 
   }
+  function handleNumeroQuarto(numeroQuarto){
+    setNumeroQuarto(numeroQuarto)
+  }
+
+  /*function handleHospede(hospede) {
+    setHospedeTemp(hospede)
+    
+  } */
+  function handleHospede(hospede) {
+    setQuartos(
+      quartos.map(quarto => 
+        quarto.numero === numeroQuarto 
+        ? {
+            ...quarto,
+            ocupado:true,
+            hospede: [...quarto.hospede, hospede]
+          } : quarto
+      )
+    );
+  }
 
   return (
    <div>
@@ -53,9 +78,10 @@ function App() {
       paraQuartos={quartos}
       paraExcluirQuarto={excluirQuarto}
       paraFormModal={setFormAberto}
+      handleNumeroQuarto={handleNumeroQuarto}
     />
     <Formulario paraAddQuarto={addQuartos}/>
-    {formAberto ? <Hospede paraFormModal={setFormAberto}/> : null}
+    {formAberto ? <FormHospede paraFormModal={setFormAberto} numeroQuarto={numeroQuarto} handleHospede={handleHospede}/>: null}
    </div>
   )
 }

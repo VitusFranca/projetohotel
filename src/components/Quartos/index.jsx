@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 
 
-const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal} ) => {
+const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal, handleNumeroQuarto} ) => {
 
 
   return (
@@ -19,9 +19,15 @@ const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal} ) => {
                         <li key={index}>{item}|</li>
                     ))}
                 </ul>
+                {quarto.hospede.map((hosp) => (<div>{hosp.nome}</div>))}
                 <p>{quarto.ocupado ? "Ocupado" : "Vago"}</p>
                 <button onClick={ () => paraExcluirQuarto(quarto.numero)}>excluir quarto</button>
-                <button onClick={() => paraFormModal(true)}>Adicionar hospede</button>
+                <button 
+                onClick={() => {
+                    paraFormModal(true);
+                    handleNumeroQuarto(quarto.numero);
+                    }
+                }>Adicionar hospede</button>
             </div>
         ))}
     </div>
