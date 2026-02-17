@@ -10,7 +10,6 @@ import FormHospede from './components/FormHospede';
 function App() {
   const [numeroQuarto, setNumeroQuarto] = useState(null);
   const [formAberto, setFormAberto] = useState(false);
-  const [hospedeTemp, setHospedeTemp] = useState([]);
   const [quartos, setQuartos] = useState([
     {
       numero: 101,
@@ -25,7 +24,7 @@ function App() {
       numero: 204,
       tipo: "Casal",
       andar: 2,
-      ocupado: true,
+      ocupado: false,
       diaria: 180,
       items: ["Cama", "TV", "Ar-condicionado", "Wi-Fi"],
       hospede: []
@@ -54,10 +53,6 @@ function App() {
     setNumeroQuarto(numeroQuarto)
   }
 
-  /*function handleHospede(hospede) {
-    setHospedeTemp(hospede)
-    
-  } */
   function handleHospede(hospede) {
     setQuartos(
       quartos.map(quarto => 
@@ -70,12 +65,25 @@ function App() {
       )
     );
   }
+  function excluirHospede() {
+    setQuartos(
+      quartos.map(quarto => 
+        quarto.numero === numeroQuarto 
+        ? {
+            ...quarto,
+            ocupado:false,
+            hospede: []
+          } : quarto
+      )
+    );
+  }
 
   return (
    <div>
     <h1>Hotel</h1>
     <Quartos 
       paraQuartos={quartos}
+      excluirHospede = {excluirHospede}
       paraExcluirQuarto={excluirQuarto}
       paraFormModal={setFormAberto}
       handleNumeroQuarto={handleNumeroQuarto}

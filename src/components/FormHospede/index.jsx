@@ -37,20 +37,6 @@ const index = ({ paraFormModal, numeroQuarto, handleHospede }) => {
       setAcompanhantes('');
 
     }
-
-    /*const [hospedes,  setHospede] = useState([
-        {
-        nome: "Sara",
-        cpf: "07545665399",
-        rg: "123456789",
-        telefone: "11999999999",
-        email: "sara@email.com",
-        dataEntrada: new Date("14/02/2026"),
-        dataSaida: new Date("17/02/2026"),
-        acompanhantes: 1,
-        }
-    ])*/
-
   return (
     <div>
       <form className='sidebar' onSubmit={handleSubmit}>

@@ -2,9 +2,17 @@ import { useState } from 'react'
 
 
 
-const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal, handleNumeroQuarto} ) => {
+const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal, handleNumeroQuarto, excluirHospede} ) => {
 
+    const [hospedeSelecionado, setHospedeSelecionado] = useState(null)
+    const [infoOpen, setInfoOpen] = useState(false)
+    function calcDias(dataEntrada, dataSaida){
+        const entrada = dataEntrada
+        const saida = dataSaida
 
+        const dias = saida - entrada
+        return dias / (1000 * 60 * 60 * 24)
+    }
   return (
     <div className='conteiner'>
         {paraQuartos.map((quarto) => (
@@ -12,22 +20,43 @@ const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal, handleNumeroQuar
                 <h3>Quarto: {quarto.numero}</h3>
                 <p>Tipo: {quarto.tipo}</p>
                 <p>Andar: {quarto.andar}</p>
-                <p>diaria: R${quarto.diaria}</p>
-                <p>Items:</p>
+                <p>Diária: R${quarto.diaria}</p>
+                <p>Itens:</p>
                 <ul className='list-itens'>
                     {quarto.items.map((item, index) => (
-                        <li key={index}>{item}|</li>
+                        <li key={index}>{item}</li>
                     ))}
                 </ul>
-                {quarto.hospede.map((hosp) => (<div>{hosp.nome}</div>))}
+                {quarto.hospede.map((hosp) => (
+                    <div key={hosp.cpf}>
+                        <p>
+                            Hospede: {hosp.nome}|<button onClick={() => setInfoOpen(true)}>info hospede</button>
+                            <button onClick={() => excluirHospede()}>x</button>
+                        </p>
+                        {infoOpen === true ? <div className='sidemid'>
+                            <ul>
+                                <button className='info-close' onClick={() => setInfoOpen(false)}>X</button>   
+                                <li>Nome: {hosp.nome}</li>
+                                <li>CPF: {hosp.cpf}</li>
+                                <li>RG: {hosp.rg}</li>
+                                <li>Telefone: {hosp.telefone}</li>
+                                <li>Email: {hosp.email}</li>
+                                <li>Data Entrada: {hosp.dataEntrada}</li>
+                                <li>Data Saida: {hosp.dataSaida}</li>
+                                <li>Dias Hospedado: {calcDias(hosp.dataEntrada, hosp.dataSaida)} </li>
+                                <li>Acompanhante: {hosp.acompanhantes}</li>
+                            </ul>
+                    </div> : null}
+                    
+                </div>))}
                 <p>{quarto.ocupado ? "Ocupado" : "Vago"}</p>
-                <button onClick={ () => paraExcluirQuarto(quarto.numero)}>excluir quarto</button>
+                <button onClick={ () => paraExcluirQuarto(quarto.numero)}>Excluir Quarto</button>
                 <button 
                 onClick={() => {
                     paraFormModal(true);
                     handleNumeroQuarto(quarto.numero);
                     }
-                }>Adicionar hospede</button>
+                }>Adicionar Hospede</button>
             </div>
         ))}
     </div>

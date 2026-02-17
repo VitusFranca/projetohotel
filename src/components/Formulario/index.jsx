@@ -10,6 +10,7 @@ const index = ({paraAddQuarto}) => {
   const [diaria, setDiaria] = useState("");
   const [item, setItem] = useState("");
   const [items, setItems] = useState([]);
+  
 
   function adicionarItem() {
   setItems([...items, item])
@@ -25,7 +26,8 @@ const index = ({paraAddQuarto}) => {
       andar,
       ocupado: false,
       diaria,
-      items
+      items,
+      hospede: []
     };
 
     paraAddQuarto(novoQuarto);
@@ -42,15 +44,16 @@ const index = ({paraAddQuarto}) => {
 
 
   return (
-    <div>
+    <div className='formulario-quarto'>
         <form onSubmit={handleSubmit}>
             <input 
               type='number' 
               value={numero}
               placeholder='Numero do quarto' 
+              className='numero-quarto'
               onChange={(e) => setNumero(e.target.value)}>
             </input>
-            <select onChange={(e) => setTipo(e.target.value)}>
+            <select className='tipo-quarto' onChange={(e) => setTipo(e.target.value)}>
                 <option value="">Tipo do quarto</option>
                 <option value="Solteiro">Solteiro</option>
                 <option value="Casal">Casal</option>
@@ -60,26 +63,29 @@ const index = ({paraAddQuarto}) => {
               type='number' 
               value={andar}
               placeholder='Andar do quarto' 
+              className='andar-quarto'
               onChange={(e) => setAndar(e.target.value)}>
             </input>
             <input 
               type='number' 
               value={diaria}
               placeholder='Preço da diaria' 
+              className='diaria-quarto'
               onChange={(e) => setDiaria(e.target.value)}>
             </input>
             <input 
               type='text' 
               value={item}
               placeholder='Adicione itens do quarto' 
+              className='item-quarto'
               onChange={(e) => setItem(e.target.value)}>
             </input>
-            <button type='button' onClick={adicionarItem}>Adicionar</button>
-            <p>
-              items adicionados: 
+            <button type='button' className='botao-adicionar' onClick={adicionarItem}>Adicionar</button>
+            <p className='item-adicionado'>
+              itens adicionados: 
               {items.map((item) => <li>{item}</li>)}
             </p>
-            <button>Criar Quartos</button>
+            <button className='botao-criar'>Criar Quartos</button>
         </form>
     </div>
   )
