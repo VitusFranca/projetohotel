@@ -11,15 +11,7 @@ function App() {
   const [numeroQuarto, setNumeroQuarto] = useState(null);
   const [formAberto, setFormAberto] = useState(false);
   const [quartos, setQuartos] = useState([
-    {
-      numero: 101,
-      tipo: "Solteiro",
-      andar: 1,
-      ocupado: false,
-      diaria: 120,
-      items: ["Cama", "Ventilador", "TV"],
-      hospede: []
-    },
+   
     {
       numero: 204,
       tipo: "Casal",
