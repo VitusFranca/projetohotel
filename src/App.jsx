@@ -11,7 +11,15 @@ function App() {
   const [numeroQuarto, setNumeroQuarto] = useState(null);
   const [formAberto, setFormAberto] = useState(false);
   const [quartos, setQuartos] = useState([
-   
+    {
+      numero: 101,
+      tipo: "Solteiro",
+      andar: 1,
+      ocupado: false,
+      diaria: 120,
+      items: ["Cama", "Ventilador", "TV"],
+      hospede: []
+    },
     {
       numero: 204,
       tipo: "Casal",
@@ -38,8 +46,12 @@ function App() {
 
   function excluirQuarto(numeroQuarto) {
     console.log(numeroQuarto)
-    setQuartos(quartos.filter(quarto => numeroQuarto !== quarto.numero))
-
+     const confirmar = window.confirm(
+      "Tem certeza que deseja excluir este quarto?"
+    );
+    if(confirmar) {
+      setQuartos(quartos.filter(quarto => numeroQuarto !== quarto.numero))
+    }
   }
   function handleNumeroQuarto(numeroQuarto){
     setNumeroQuarto(numeroQuarto)
@@ -57,14 +69,16 @@ function App() {
       )
     );
   }
-  function excluirHospede() {
+  function excluirHospede(numeroQ, cpfHospede) {
     setQuartos(
       quartos.map(quarto => 
-        quarto.numero === numeroQuarto 
+        quarto.numero === numeroQ
         ? {
             ...quarto,
             ocupado:false,
-            hospede: []
+            hospede: quarto.hospede.filter(
+              h => h.cpf !== cpfHospede
+            )
           } : quarto
       )
     );

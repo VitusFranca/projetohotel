@@ -15,6 +15,28 @@ const index = ({ paraFormModal, numeroQuarto, handleHospede }) => {
     function handleSubmit(e) {
       e.preventDefault();
 
+      if(!nome.trim()){
+        alert('informe o nome do hospede');
+        return;
+      }
+      if(!cpf.trim()) {
+        alert('informe o cpf do hospede')
+        return;
+      }
+      if(cpf.length > 11 || cpf.length < 11) {
+        alert('cpf errado, maior ou menor que 11 digitos');
+        return;
+      }
+      if (!dataEntrada || !dataSaida) {
+        alert('Informe a data de entrada e saída');
+        return;
+      }
+      if (new Date(dataSaida) <= new Date(dataEntrada)) {
+        alert('Data de saída deve ser maior que a de entrada');
+        return;
+      }
+
+
       const hospede = {
         nome,
         cpf,

@@ -20,6 +20,23 @@ const index = ({paraAddQuarto}) => {
   function handleSubmit(e) {
     e.preventDefault();
 
+    if(!numero.trim()) {
+      alert("informe o numero do Quarto");
+      return;
+    }
+    if(!diaria.trim()) {
+      alert("informe o preço da diaria");
+      return;
+    }
+    if(!tipo.trim()) {
+      alert("informe o tipo do quarto");
+      return;
+    }
+    if(!andar.trim()) {
+      alert("informe o andar do quarto");
+      return;
+    }
+
     const novoQuarto = {
       numero,
       tipo,
@@ -53,7 +70,7 @@ const index = ({paraAddQuarto}) => {
               className='numero-quarto'
               onChange={(e) => setNumero(e.target.value)}>
             </input>
-            <select className='tipo-quarto' onChange={(e) => setTipo(e.target.value)}>
+            <select value={tipo}className='tipo-quarto' onChange={(e) => setTipo(e.target.value)}>
                 <option value="">Tipo do quarto</option>
                 <option value="Solteiro">Solteiro</option>
                 <option value="Casal">Casal</option>

@@ -21,6 +21,8 @@ body {
   background-color: #fffaf0;
   padding: 18px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow-y: auto;
+  position: relative;
 }
 .quartos:hover {
   transform: translateY(-4px);
@@ -102,7 +104,8 @@ ul {
   display: flex;
   gap: 10px 30px;
   flex-direction: column;
-  width: 500px;
+  width: 100%;
+  max-width: 420px;
   height: 100vh;
   position: fixed;
   height: 100vh;
@@ -159,10 +162,15 @@ ul {
 .sidebar button:active {
   transform: translateY(0);
 }
+.hospede-nome {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
 
 
 .sidemid {
-  position: fixed;
+  position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -180,7 +188,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 8px;
-
+  overflow-y: auto;
   z-index: 999;
 }
 

@@ -29,13 +29,13 @@ const index = ( {paraQuartos, paraExcluirQuarto, paraFormModal, handleNumeroQuar
                 </ul>
                 {quarto.hospede.map((hosp) => (
                     <div key={hosp.cpf}>
-                        <p>
-                            Hospede: {hosp.nome}|<button onClick={() => setInfoOpen(true)}>info hospede</button>
-                            <button onClick={() => excluirHospede()}>x</button>
+                        <p className='hospede-nome'>
+                            Hospede: {hosp.nome}<button onClick={() => setHospedeSelecionado(hosp.cpf)}>info hospede</button>
+                            <button onClick={() => excluirHospede(quarto.numero, hosp.cpf)}>x</button>
                         </p>
-                        {infoOpen === true ? <div className='sidemid'>
+                        {hospedeSelecionado === hosp.cpf ? <div className='sidemid'>
                             <ul>
-                                <button className='info-close' onClick={() => setInfoOpen(false)}>X</button>   
+                                <button className='info-close' onClick={() => setHospedeSelecionado(null)}>X</button>   
                                 <li>Nome: {hosp.nome}</li>
                                 <li>CPF: {hosp.cpf}</li>
                                 <li>RG: {hosp.rg}</li>
